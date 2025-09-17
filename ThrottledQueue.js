@@ -94,12 +94,14 @@ class ThrottledQueue {
         }
     }
 
+    // start the queue - will kickoff the queue processing as well
     async startQueue(){
         this.queue_on = true
         this.countReset()
         this.processTasks()
     }
 
+    // stop the queue - will gracefully wait for all tasks to complete
     async stopQueue(){
         while(this.show_warnings && this.task_queue.length > 0){
             console.log(`[WARNING] Queue is not empty, waiting for ${this.task_queue.length} tasks to complete`)
@@ -112,6 +114,7 @@ class ThrottledQueue {
         }
     }
 
+    // force stop the queue - will clear any tasks that are still in queue
     async forceStopQueue(){
         this.queue_on = false
         this.task_queue = []
@@ -124,6 +127,9 @@ class ThrottledQueue {
     async countReset(){
         if(this.queue_on){
             this.process_count = 0
+            // setTimeout isn't perfect as it's not gauranteed to run at that time, 
+            // but this is close enough and inaccuracies would only extend the time winddow
+            // which would keep the rate below the limit if they happen
             this.resetTimer = setTimeout(()=>this.countReset(), this.throttle_time)
         }
     }
