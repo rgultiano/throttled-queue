@@ -1,0 +1,29 @@
+{
+  "name": "throttled-queue",
+  "version": "1.0.0",
+  "description": "A robust throttled queue implementation with concurrency and rate limiting controls",
+  "license": "MIT",
+  "author": "rgultiano",
+  "type": "commonjs",
+  "main": "ThrottledQueue.js",
+  "keywords": [
+    "throttle",
+    "queue",
+    "rate-limit",
+    "concurrency",
+    "async",
+    "task-queue",
+    "request-limit"
+  ],
+  "scripts": {
+    "test": "node test.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/rgultiano/throttled-queue.git"
+  },
+  "bugs": {
+    "url": "https://github.com/rgultiano/throttled-queue/issues"
+  },
+  "homepage": "https://github.com/rgultiano/throttled-queue#readme"
+}
